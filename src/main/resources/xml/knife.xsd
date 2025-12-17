@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           elementFormDefault="qualified"
+           attributeFormDefault="unqualified">
+
+  <!-- ===== Simple types (enums + bounds) ===== -->
+  <xs:simpleType name="WeaponTypeEnum">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="ніж"/>
+      <xs:enumeration value="кинджал"/>
+      <xs:enumeration value="шабля"/>
+      <xs:enumeration value="меч"/>
+      <xs:enumeration value="сокира"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="HandyEnum">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="одноручна"/>
+      <xs:enumeration value="дворучна"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="BladeMaterialEnum">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="сталь"/>
+      <xs:enumeration value="чавун"/>
+      <xs:enumeration value="мідь"/>
+      <xs:enumeration value="титан"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="HandleMaterialEnum">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="дерево"/>
+      <xs:enumeration value="пластик"/>
+      <xs:enumeration value="метал"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- bounds: length [10..n] cm, width [10..n] mm -->
+  <xs:simpleType name="BladeLengthCm">
+    <xs:restriction base="xs:int">
+      <xs:minInclusive value="10"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="BladeWidthMm">
+    <xs:restriction base="xs:int">
+      <xs:minInclusive value="10"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- ===== Complex types ===== -->
+  <xs:complexType name="BladeType">
+    <xs:sequence>
+      <xs:element name="lengthCm" type="BladeLengthCm"/>
+      <xs:element name="widthMm" type="BladeWidthMm"/>
+      <xs:element name="material" type="BladeMaterialEnum"/>
+      <xs:element name="fuller" type="xs:boolean"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="HandleType">
+    <xs:sequence>
+      <xs:element name="material" type="HandleMaterialEnum"/>
+      <!-- if material == дерево, woodType should be present (business rule checked in code) -->
+      <xs:element name="woodType" type="xs:string" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="VisualType">
+    <xs:sequence>
+      <xs:element name="blade" type="BladeType"/>
+      <xs:element name="handle" type="HandleType"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="WeaponType">
+    <xs:sequence>
+      <xs:element name="type" type="WeaponTypeEnum"/>
+      <xs:element name="handy" type="HandyEnum"/>
+      <xs:element name="origin" type="xs:string"/>
+      <xs:element name="visual" type="VisualType" minOccurs="1" maxOccurs="unbounded"/>
+      <xs:element name="value" type="xs:boolean"/>
+    </xs:sequence>
+    <xs:attribute name="id" type="xs:ID" use="required"/>
+  </xs:complexType>
+
+  <!-- Root element -->
+  <xs:element name="Knife">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="weapon" type="WeaponType" minOccurs="1" maxOccurs="unbounded"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+</xs:schema>

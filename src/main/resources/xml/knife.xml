@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Knife xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:noNamespaceSchemaLocation="knife.xsd">
+
+  <weapon id="w1">
+    <type>ніж</type>
+    <handy>одноручна</handy>
+    <origin>Україна</origin>
+    <visual>
+      <blade>
+        <lengthCm>25</lengthCm>
+        <widthMm>30</widthMm>
+        <material>сталь</material>
+        <fuller>true</fuller>
+      </blade>
+      <handle>
+        <material>дерево</material>
+        <woodType>дуб</woodType>
+      </handle>
+    </visual>
+    <visual>
+      <blade>
+        <lengthCm>30</lengthCm>
+        <widthMm>35</widthMm>
+        <material>сталь</material>
+        <fuller>false</fuller>
+      </blade>
+      <handle>
+        <material>метал</material>
+      </handle>
+    </visual>
+    <value>true</value>
+  </weapon>
+
+  <weapon id="w2">
+    <type>кинджал</type>
+    <handy>одноручна</handy>
+    <origin>Італія</origin>
+    <visual>
+      <blade>
+        <lengthCm>18</lengthCm>
+        <widthMm>20</widthMm>
+        <material>титан</material>
+        <fuller>false</fuller>
+      </blade>
+      <handle>
+        <material>пластик</material>
+      </handle>
+    </visual>
+    <value>false</value>
+  </weapon>
+
+  <weapon id="w3">
+    <type>шабля</type>
+    <handy>дворучна</handy>
+    <origin>Україна</origin>
+    <visual>
+      <blade>
+        <lengthCm>85</lengthCm>
+        <widthMm>40</widthMm>
+        <material>сталь</material>
+        <fuller>true</fuller>
+      </blade>
+      <handle>
+        <material>дерево</material>
+        <woodType>бук</woodType>
+      </handle>
+    </visual>
+    <value>true</value>
+  </weapon>
+
+</Knife>
